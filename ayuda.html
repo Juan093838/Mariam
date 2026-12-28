@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una disculpa para ti ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #fce4ec);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    color: #713b50;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: #a13c65;
+}
+
+.subtitle {
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    background: #d96c96;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 7px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b84f79;
+    transform: scale(1.05);
+}
+
+.content {
+    display: none;
+    background: rgba(255, 248, 250, 0.96);
+    padding: 28px 22px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #a14e7030;
+    animation: appear 1s ease;
+    border: 1px solid #f5d3df;
+}
+
+.content h2 {
+    color: #a13c65;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.extra {
+    display: none;
+    background: #fce4ec;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+    line-height: 1.7;
+    animation: appear 0.5s;
+}
+
+.final {
+    display: none;
+    margin-top: 20px;
+    font-size: 19px;
+    color: #a13c65;
+    animation: appear 1s;
+}
+
+.envelope-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 75px 0 55px;
+}
+
+.envelope {
+    position: relative;
+    width: 290px;
+    height: 185px;
+    background: #d9799c;
+    border-radius: 8px;
+    cursor: pointer;
+    perspective: 1000px;
+    isolation: isolate;
+    box-shadow: 0 15px 30px #a14e7040;
+}
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 155px;
+    left: 6%;
+    top: 12px;
+    background: #fffaf5;
+    border: 1px solid #f2d9dc;
+    border-radius: 7px;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #a13c65;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: 0 3px 12px #00000012;
+    z-index: 2;
+    transition: transform 1s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e89ab6;
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #c9678b;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    background: #fff0f4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    z-index: 6;
+    box-shadow: 0 3px 8px #00000020;
+    transition: opacity 0.4s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-105px);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.tap {
+    color: #a13c65;
+    font-size: 14px;
+    animation: pulse 1.5s infinite;
+    margin-top: -30px;
+    margin-bottom: 15px;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+  
+#content {
+    background: linear-gradient(145deg, #fffaf8, #fff0f4);
+    border: 1px solid #f3d3df;
+    border-radius: 22px;
+    padding: 30px 23px;
+    box-shadow: 0 15px 40px #a14e7025;
+}
+
+#content h2 {
+    font-size: 26px;
+    margin-bottom: 23px;
+}
+
+#content p {
+    color: #76515f;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+#content .extra {
+    background: #fce8ef;
+    border: 1px solid #f3d3df;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+#content .final {
+    padding: 20px 10px;
+    border-top: 1px dashed #d98ca9;
+    margin-top: 25px;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 0;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+@media (max-width: 360px) {
+    .envelope {
+        width: 255px;
+        height: 170px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .content {
+        padding: 23px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <section id="inicio" class="content" style="display:block;">
+        <div style="font-size:45px; margin-bottom:15px;">
+            🌷
+        </div>
+        <h1>Antes de continuar...</h1>
+        <div class="extra" style="display:block; margin:20px 0;">
+
+            <h2 style="font-size:20px;">
+                Unas palabras para ti ❤️
+            </h2>
+
+            <p>
+                Hola, sinceramente no sé qué es lo que nos está pasando últimamente, pero quiero que podamos aclarar las cosas y hablar con sinceridad, también quiero aprovechar este momento para pedirte perdón por mi comportamiento y por todas aquellas actitudes que pudieron hacerte sentir mal, quiero dejarte muy claro lo que siento por ti y que no tengas dudas de mis sentimientos, todo lo que puedas llegar a ver por ahí no es más que cosas sin importancia, nada que se compare con lo que realmente siento por ti, se que tienes miedo por las cosas que te sucedieron anteriormente y entiendo que quizás algunas de mis actitudes hagan que vuelvas a sentir esa inseguridad, no quiero que pienses que tus sentimientos no me importan, porque sí me importan y mucho, por eso hice esto para ti, tal vez sea algo sencillo, quizás no sea el detalle más grande ni el más bonito, pero es lo mejor que pude preparar para intentar pedirte perdón y demostrarte que realmente me importa lo nuestro.
+            </p>
+
+        </div>
+
+        <p>
+            No tienes que apresurarte.
+            Tómate tu tiempo para leerlo.
+        </p>
+
+        <button onclick="goToLetter()">
+            Continuar... 💌
+        </button>
+
+        <p style="font-size:12px; margin-top:20px;">
+            Hecho especialmente para ti 🌸
+        </p>
+
+    </section>
+
+
+    <!-- PANTALLA DE LA CARTA -->
+
+    <section id="carta" style="display:none;">
+
+        <h1>Hay algo que quiero decirte... ❤️</h1>
+
+        <div class="envelope-wrapper">
+
+            <div class="envelope" id="envelope"
+                 onclick="openLetter()">
+
+                <div class="letter">
+                    <div>
+                        <span style="font-size:30px;">💌</span>
+                        <br>
+                        Una pequeña carta para ti...
+                        <br>
+                        <span style="font-size:12px;">
+                            Con mucho cariño ❤️
+                        </span>
+                    </div>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="seal">❤️</div>
+
+            </div>
+
+        </div>
+
+        <p class="tap" id="tap">
+            Toca el sobre para abrirlo
+        </p>
+
+        <div class="content" id="content">
+
+            <h2>Perdóname... 🌷</h2>
+
+            <p>
+                Quiero pedirte perdón por las acciones que cometí, se que estuvieron mal y no pretendo justificar mi comportamiento, porque reconozco que me equivoque, pero también quiero dejar algo muy claro que muchas de las cosas que piensas son un malentendido y no tienen nada que ver con lo que imaginas, en mi corazón solo estás tú, mis pensamientos están contigo, mis sueños te incluyen y uno de mis mayores anhelos es poder estar a tu lado, construir algo bonito juntos, ser felices y, sobre todo, hacer que te sientas cómoda, querida y segura conmigo, no sé cuántas veces tendría que repetírtelo para que puedas entender lo importante que eres para mí, pero quiero que sepas que no hay nadie más en mi corazón. TE AMO y lo que siento por ti no es algo que vaya a cambiar con el paso del tiempo, se que hice mal al compartir esas estupideces y entiendo que eso te haya hecho sentir mal o dudar de mí, perdóname por haberte dado motivos para sentirte así, no quiero que mis palabras sean solamente promesas, quiero demostrarte con mis acciones que puedes confiar en mí y que estoy dispuesto a corregir aquello en lo que me equivoqué, quizás no pueda cambiar lo que ya pasó, pero sí puedo hacer las cosas mejor de ahora en adelante. Solo quiero que tengas presente que eres tú, Mariam (si es que así te llamas) la persona que está en mi corazón. Y no quiero que mis errores te hagan pensar lo contrario.
+            </p>
+<button onclick="showExtra(1)">
+    Hay algo más que quiero decirte 💌
+</button>
+
+<div class="extra" id="extra1">
+    Quiero que tengas presente que para mí eres
+    alguien demasiado especial. No eres una persona
+    más en mi vida, eres alguien a quien valoro,
+    admiro y quiero cuidar. No necesito buscar en
+    nadie más lo que encuentro en ti, porque eres
+    tú quien ocupa ese lugar tan importante en mi
+    corazón. Te elijo a ti, por quien eres, por tu
+    forma de ser y por todo lo bonito que me haces
+    sentir. No quiero que tengas que dudar de lo
+    mucho que significas para mí.
+</div>
+
+<button onclick="showExtra(2)">
+    Abre este último mensajito 🌹
+</button>
+
+<div class="extra" id="extra2">
+    Si pudiera convertir mis sentimientos en
+    palabras, quizás escribiría algo así...
+
+    <br><br>
+
+    No busco un mundo perfecto,
+    si en él no puedo encontrarte;
+    porque entre tantos caminos,
+    mi corazón vuelve a elegirte.
+
+    No eres una casualidad,
+    ni alguien que llegó por un momento,
+    eres esa persona especial
+    que quiero conservar en mis pensamientos.
+
+    Y si algún día dudas de mi cariño,
+    recuerda esto con el corazón:
+    entre tantas personas en el mundo,
+    tú eres mi más bonita elección. ❤️
+
+    <br><br>
+
+    Ojalá algún día pueda demostrarte
+    con cada detalle lo especial que eres
+    para mí, Mariam.
+</div>
+
+<br>
+
+<button onclick="showFinal()">
+    Una última pregunta... ❤️
+</button>
+
+<div class="final" id="final">
+
+    ¿Podemos intentar que las cosas vuelvan
+    a estar bien entre nosotros? 🥺
+
+    <p style="font-size:14px; margin-top:15px;">
+        No espero que todo se solucione con esta
+        página ni que de repente desaparezcan tus
+        dudas. Solo quisiera que podamos hablar,
+        entendernos y darnos la oportunidad de
+        construir algo en lo que ambos podamos
+        sentirnos felices y tranquilos.
+    </p>
+
+    <p>Gracias por leerme, Mariam. ❤️</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Hecho con sinceridad, especialmente para ti. 🌷
+    </div>
+
+</div>
+
+
+<script>
+
+function goToLetter() {
+
+    const inicio = document.getElementById("inicio");
+    const carta = document.getElementById("carta");
+
+    inicio.style.display = "none";
+    carta.style.display = "block";
+
+    carta.style.animation = "appear 1s ease";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    document.getElementById("tap").style.display = "none";
+
+    setTimeout(() => {
+
+        envelope.style.display = "none";
+
+        document.getElementById("content").style.display = "block";
+
+        document.getElementById("content").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 1200);
+}
+
+
+function showExtra(number) {
+
+    const element = document.getElementById("extra" + number);
+
+    element.style.display =
+        element.style.display === "block" ? "none" : "block";
+}
+
+
+function showFinal() {
+
+    const final = document.getElementById("final");
+
+    final.style.display = "block";
+
+    final.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML =
+        Math.random() > 0.5 ? "🌸" : "💕";
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+        (15 + Math.random() * 15) + "px";
+
+    petal.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 9000);
+}
+
+setInterval(createPetal, 700);
+
+</script>
+
+</body>
+</html>
